@@ -39,6 +39,9 @@ const complaintSchema = new mongoose.Schema(
      category:{
       type: String,
       required: true
+     },
+     fileName:{
+      type: String,
      }
     },
     {

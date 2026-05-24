@@ -1,6 +1,7 @@
 import Complaint from "../models/complaint.model.js";
 import mongoose from "mongoose";
 
+
 const createComplaint = async (req, res) => {
     try {
         const { fullName, email, phone, address, priority, category, subject, description, status } = req.body;
@@ -13,7 +14,8 @@ const createComplaint = async (req, res) => {
             description,
             status,
             subject,
-            category
+            category,
+            
         });
         await complaints.save();
         res.status(201).json(complaints);
@@ -35,12 +37,8 @@ const getAllComplaints = async (req, res) => {
 };
 
 const deleteComplaint = async (req, res) =>{
-    const {id} = req.params.id;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(400).json({
-            msg: "Invalid complaint ID"
-        });
-    }
+    const id = req.params.id;
+    
     try{
         const complaint =await Complaint.deleteOne({_id: id});
         if(!complaint) return res.status(404).json({
@@ -54,12 +52,8 @@ const deleteComplaint = async (req, res) =>{
 }
 
 const getComplaintById = async (req, res) => {
-     const {id} = req.params.id;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(400).json({
-            msg: "Invalid complaint ID"
-        });
-    }
+     const id = req.params.id;
+    
     try {
         // console.log(req.params.id);
         const complaint = await Complaint.findById(id);
@@ -72,18 +66,15 @@ const getComplaintById = async (req, res) => {
 };
 
 const updateStatus = async (req, res) => {
-     const {id} = req.params.id;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(400).json({
-            msg: "Invalid complaint ID"
-        });
-    }
+     
+    
     try {
+        const id = req.params.id;
         const { status } = req.body;
         const complaint = await Complaint.findByIdAndUpdate(
             id,
             { status },
-            { new: true }
+            { returnDocument: 'after' }
         );
         if (!complaint) return res.status(404).json({ message: "Complaint not found" });
         res.status(200).json(complaint);
