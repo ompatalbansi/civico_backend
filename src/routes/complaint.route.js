@@ -3,10 +3,11 @@ import { createComplaint,deleteComplaint ,getAllComplaints, getComplaintById, up
 import { loginAdmin } from "../controller/user.controllers.js";
 import { isLoginwithToken } from "../middleware/login.middleware.js";
 import jwt from "jsonwebtoken";
+import { upload } from "../middleware/upload.middleware.js";
 
 const complaint_router = Router();
 
-complaint_router.post("/register", createComplaint);
+complaint_router.post("/complaints/register", upload.single("file"), createComplaint);
 complaint_router.get("/all", getAllComplaints);
 complaint_router.post("/loginadmin", loginAdmin);
 complaint_router.get("/login/auth", (req,res)=>{

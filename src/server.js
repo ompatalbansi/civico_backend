@@ -7,6 +7,10 @@ import connectDB from "./connection/db.connect.js";
 import { complaint_router } from "./routes/complaint.route.js";
 import cspMiddleware from "./middleware/csp.middleware.js";
 import { User } from "./models/user.model.js";
+
+
+
+
 dotenv.config();  // config env
 const app = express();
 const limiter = ratelimit({
@@ -30,6 +34,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cspMiddleware);
 app.use(limiter);
+
+
+
+
+
 
 connectDB(process.env.MONGODB_URI).then(() => {
     console.log("db connected");
@@ -55,7 +64,7 @@ app.post("/admin", async (req, res) => {
     }
 })
 
-app.listen(process.env.PORT || 3000, () => {
+app.listen(process.env.PORT || 3001, () => {
     console.log(`Server is running on port ${process.env.PORT || 3000}`);
 });
 
