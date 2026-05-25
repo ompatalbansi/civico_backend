@@ -23,7 +23,7 @@ Replace `{API_KEY}` with the value from your `.env` file (e.g., `dev_key_123456`
 | GET | `/:id` | Get complaint by ID | ❌ No |
 | PATCH | `/:id/status` | Update status | ✅ Yes |
 | DELETE | `/:id` | Delete complaint | ❌ No |
-| POST | `/loginadmin` | Admin login | ❌ No |
+| POST | `/auth/loginadmin` | Admin login | ❌ No |
 | GET | `/login/auth` | Check auth status | ✅ Yes |
 
 ---
