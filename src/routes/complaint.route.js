@@ -7,7 +7,7 @@ import { upload } from "../middleware/upload.middleware.js";
 
 const complaint_router = Router();
 
-complaint_router.post("/complaints/register", upload.single("file"), createComplaint);
+complaint_router.post("/complaints/register", createComplaint);
 complaint_router.get("/all", getAllComplaints);
 complaint_router.post("/auth/loginadmin", loginAdmin);
 complaint_router.get("/login/auth", (req,res)=>{
