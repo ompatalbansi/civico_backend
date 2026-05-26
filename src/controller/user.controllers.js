@@ -7,11 +7,11 @@ const loginAdmin = async (req, res)=>{
           if(!user){
               return res.status(400).json({message: "Invalid username"});
           }
-          const isMatch = user.check_password(password);
+          const isMatch = await user.check_password(password);
           if(!isMatch){
               return res.status(400).json({message: "Invalid password"});
           }
-          // setting up the accessToken and reFreshToken
+          // setting up the accessTo ken and reFreshToken
           const Options= {
             httpOnly:true,
             secure:true,

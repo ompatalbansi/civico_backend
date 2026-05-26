@@ -13,6 +13,10 @@ import { User } from "./models/user.model.js";
 
 dotenv.config();  // config env
 const app = express();
+
+// Trust reverse proxy (e.g. Heroku, Render, AWS, Nginx) for rate limiting and secure cookies
+app.set('trust proxy', 1);
+
 const limiter = ratelimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // limit each IP to 100 requests per window
@@ -23,8 +27,12 @@ const limiter = ratelimit({
   }
 });
 app.use(cookieParser());
+
+// Sanitize FRONTEND_URL to strip trailing slash for strict CORS origin checking
+const frontendUrl = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.replace(/\/$/, "") : "";
+
 app.use(cors({
-    "origin": process.env.FRONTEND_URL,
+    "origin": frontendUrl,
     "methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
     "preflightContinue": false,
     "optionsSuccessStatus": 200,
@@ -55,8 +63,8 @@ app.get("/om", (req, res) => {
 app.post("/admin", async (req, res) => {
     try {
         const { userName, password } = req.body;
-        const user = await User({userName, password});
-        user.save();
+        const user = new User({userName, password});
+        await user.save();
         res.json(user);
     } catch (error) {
         console.log(error);
