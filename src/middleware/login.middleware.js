@@ -51,7 +51,8 @@ const isLoginwithToken = (req, res, next) => {
 
       res.cookie("accessToken", newAccessToken, {
         httpOnly: true,
-        secure: false,
+        secure: true,
+        sameSite: "none",
       });
 
       req.user = decodedToken;
