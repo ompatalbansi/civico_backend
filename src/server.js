@@ -1,3 +1,4 @@
+
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
@@ -28,15 +29,26 @@ const limiter = ratelimit({
 });
 app.use(cookieParser());
 
-// Sanitize FRONTEND_URL to strip trailing slash for strict CORS origin checking
+// possible frontend URLs
 const frontendUrl = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.replace(/\/$/, "") : "";
 
+// 
+const allowedOrigins = [frontendUrl, "http://127.0.0.1:5173", "http://localhost:5173", "http://localhost:5174", "http://localhost:5175"].filter(Boolean);
+
 app.use(cors({
-    "origin": frontendUrl,
-    "methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
-    "preflightContinue": false,
-    "optionsSuccessStatus": 200,
-    "credentials": true
+    origin: (origin, callback) => {
+
+        // Allow requests with no origin (e.g. mobile apps, curl, Postman) or matching origins
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error(`Not allowed by CORS: ${origin}`));
+        }
+    },
+    methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+    preflightContinue: false,
+    optionsSuccessStatus: 200,
+    credentials: true
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

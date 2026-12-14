@@ -9,8 +9,7 @@ const complaintSchema = new mongoose.Schema(
      },
      email: {
         type: String,
-        required: true,
-        unique: true
+        required: true
      },
      phone: {
         type: String,

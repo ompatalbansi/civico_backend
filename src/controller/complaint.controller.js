@@ -1,5 +1,4 @@
 import Complaint from "../models/complaint.model.js";
-import mongoose from "mongoose";
 
 
 const createComplaint = async (req, res) => {
